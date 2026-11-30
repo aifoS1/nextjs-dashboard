@@ -18,7 +18,7 @@ export default function EditInvoiceForm({
   invoice: InvoiceForm;
   customers: CustomerField[];
 }) {
-  const updateInvoiceWithId = updateInvoice.bind(null, invoice.id)
+  const updateInvoiceWithId = updateInvoice.bind(null, invoice.id) as unknown as string | ((formData: FormData) => void | Promise<void>)
 
   return (
     <form action={updateInvoiceWithId}>
