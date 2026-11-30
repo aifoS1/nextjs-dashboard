@@ -18,7 +18,8 @@ export default function EditInvoiceForm({
   invoice: InvoiceForm;
   customers: CustomerField[];
 }) {
-  const updateInvoiceWithId = updateInvoice.bind(null, invoice.id) as unknown as string | ((formData: FormData) => void | Promise<void>)
+  // type casting because of try/catch error handling added to the actions
+  const updateInvoiceWithId = updateInvoice.bind(null, invoice.id) as string | ((formData: FormData) => void)
 
   return (
     <form action={updateInvoiceWithId}>
